@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Social Media Downloader</title>
+<style>
+  /* Base styles */
+  :root {
+    --youtube:#FF0000;
+    --instagram:#E1306C;
+    --pinterest:#E60023;
+    --twitter:#1DA1F2;
+    --transition:.3s ease;
+  }
+
+  body {
+    margin:0;
+    font-family: 'Segoe UI', sans-serif;
+    transition: background var(--transition), color var(--transition);
+  }
+
+  body.light {background:#f5f5f5; color:#222;}
+  body.dark {background:#111; color:#eee;}
+
+  .container{max-width:900px;margin:0 auto;padding:2rem;}
+  h1{font-size:2rem;margin-bottom:1rem;}
+  button{cursor:pointer;transition: all var(--transition);border:none;}
+  input, select{padding:0.5rem;border-radius:0.5rem;width:100%;margin-top:0.3rem;border:1px solid #ccc;}
+
+  /* Theme toggle button */
+  .theme-toggle{padding:0.3rem 0.7rem;border-radius:1rem;border:1px solid;transition: all var(--transition);}
+
+  /* Platform buttons */
+  .platforms{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:1rem;margin-top:1rem;}
+  .platform-btn{
+    padding:1rem;border-radius:1rem;text-align:center;transition: all var(--transition);background:#222;color:#eee;
+  }
+  .platform-btn:hover{transform:scale(1.05);}
+  .platform-icon{font-size:2rem;margin-bottom:0.3rem;display:block;}
+
+  /* Platform-specific hover colors */
+  .platform-btn.youtube:hover{color:var(--youtube);}
+  .platform-btn.instagram:hover{color:var(--instagram);}
+  .platform-btn.pinterest:hover{color:var(--pinterest);}
+  .platform-btn.twitter:hover{color:var(--twitter);}
+
+  /* Download panel */
+  .panel{margin-top:2rem;padding:1.5rem;border-radius:1rem;display:none;transition: all var(--transition);}
+  .panel.active{display:block;}
+  .panel h2{margin-top:0;margin-bottom:0.5rem;}
+  .panel p{margin-top:0;margin-bottom:1rem;font-size:0.9rem;opacity:0.8;}
+  .panel input, .panel select{margin-bottom:1rem;}
+  .panel button.download-btn{padding:0.6rem 1.2rem;border-radius:1rem;color:#fff;font-weight:bold;}
+</style>
+</head>
+<body class="dark">
+<div class="container">
+  <header style="display:flex;justify-content:space-between;align-items:center;">
+    <h1>Social Media Downloader</h1>
+    <button class="theme-toggle">🌙</button>
+  </header>
+
+  <section>
+    <p>Choose a platform — hover to preview brand colour, click to open download panel.</p>
+    <div class="platforms">
+      <div class="platform-btn youtube" data-platform="youtube">
+        <span class="platform-icon">▶️</span>
+        YouTube
+      </div>
+      <div class="platform-btn instagram" data-platform="instagram">
+        <span class="platform-icon">📸</span>
+        Instagram
+      </div>
+      <div class="platform-btn pinterest" data-platform="pinterest">
+        <span class="platform-icon">📌</span>
+        Pinterest
+      </div>
+      <div class="platform-btn twitter" data-platform="twitter">
+        <span class="platform-icon">🐦</span>
+        Twitter
+      </div>
+    </div>
+  </section>
+
+  <section class="panel" id="downloadPanel">
+    <h2 id="panelTitle">Download</h2>
+    <p id="panelHint">Paste a video URL</p>
+    <input type="text" id="videoUrl" placeholder="Paste URL here">
+    <select id="formatSelect">
+      <option value="video">Video</option>
+      <option value="audio">Audio (MP3)</option>
+      <option value="image">Image</option>
+    </select>
+    <button class="download-btn" id="downloadBtn">Download</button>
+  </section>
+</div>
+
+<script>
+  const themeBtn = document.querySelector('.theme-toggle');
+  themeBtn.addEventListener('click', ()=>{
+    document.body.classList.toggle('dark');
+    document.body.classList.toggle('light');
+    themeBtn.textContent = document.body.classList.contains('dark') ? '🌙' : '☀️';
+  });
+
+  const platforms = document.querySelectorAll('.platform-btn');
+  const panel = document.getElementById('downloadPanel');
+  const panelTitle = document.getElementById('panelTitle');
+  const panelHint = document.getElementById('panelHint');
+  const downloadBtn = document.getElementById('downloadBtn');
+
+  const platformColors = {
+    youtube: 'rgba(255,0,0,0.15)',
+    instagram: 'rgba(225,48,108,0.15)',
+    pinterest: 'rgba(230,0,35,0.15)',
+    twitter: 'rgba(29,161,242,0.15)'
+  };
+
+  const platformHints = {
+    youtube: 'Paste a YouTube URL',
+    instagram: 'Paste an Instagram post or reel URL',
+    pinterest: 'Paste a Pinterest pin URL',
+    twitter: 'Paste a Tweet or video URL'
+  };
+
+  platforms.forEach(btn => {
+    btn.addEventListener('click', ()=>{
+      const plat = btn.dataset.platform;
+      panel.classList.add('active');
+      panel.style.background = platformColors[plat];
+      panelTitle.textContent = `Download from ${btn.textContent}`;
+      panelHint.textContent = platformHints[plat];
+    });
+  });
+
+  downloadBtn.addEventListener('click', ()=>{
+    const url = document.getElementById('videoUrl').value;
+    const format = document.getElementById('formatSelect').value;
+    if(!url){alert('Please paste a URL.'); return;}
+    alert(`Pretend downloading ${format} from:\n${url}`);
+  });
+</script>
+</body>
+</html>
